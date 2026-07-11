@@ -1,7 +1,7 @@
 // src/components/NumberPad.jsx
 import { sounds } from '../utils/audio.js';
 
-export default function NumberPad({ value, onChange, onSubmit }) {
+export default function NumberPad({ value, onChange, onSubmit, maxDigits = 3 }) {
   const handleKey = (key) => {
     sounds.click();
     if (key === '⌫') {
@@ -9,7 +9,7 @@ export default function NumberPad({ value, onChange, onSubmit }) {
     } else if (key === '✓') {
       if (value) onSubmit();
     } else {
-      if (value.length < 3) onChange(value + key);
+      if (value.length < maxDigits) onChange(value + key);
     }
   };
 
