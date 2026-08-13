@@ -84,6 +84,11 @@ export default function GroupCount({ onComplete }) {
         {allFilled ? `How many ${setup.ctx.unit} in total?` : `Tap each ${setup.ctx.singular} to fill it with ${setup.size} ${setup.ctx.unit}!`}
       </p>
 
+      {/* ── Hint strip ── */}
+      <div style={{ fontSize: '0.9rem', fontWeight: 800, textAlign: 'center', color: 'var(--gold)', marginBottom: 8 }}>
+        🧴 Tap each container to fill it up, then count the total!
+      </div>
+
       {/* ── Containers ── */}
       <div className="basket-row">
         {Array.from({ length: setup.groups }).map((_, i) => (

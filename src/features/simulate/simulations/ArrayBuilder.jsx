@@ -85,6 +85,11 @@ export default function ArrayBuilder({ onComplete }) {
 
       <p className="sim-instruction">Find the missing number!</p>
 
+      {/* ── Hint strip ── */}
+      <div style={{ fontSize: '0.9rem', fontWeight: 800, textAlign: 'center', color: 'var(--gold)', marginBottom: 8 }}>
+        🔢 Use Value × Factor = Result to find the missing number!
+      </div>
+
       {/* ── Diagram ── */}
       <MeasureDiagram
         value={setup.value}

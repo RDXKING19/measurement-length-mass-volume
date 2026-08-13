@@ -56,6 +56,38 @@ function QuestionStep({ label, equation, answer, maxDigits, onConfirmed }) {
         ))}
       </div>
 
+      {/* Live feedback label */}
+      {!confirmed && (() => {
+        const val = Number(input);
+        const isMatch = !!input && val === answer;
+        const isWrong = !!input && (input.length >= String(answer).length || val > answer) && !isMatch;
+        let text = '\u00A0';
+        let color = 'transparent';
+        if (isMatch) {
+          text = '✨ Perfect match!';
+          color = 'var(--gold)';
+        } else if (isWrong) {
+          text = '🤔 Not quite right...';
+          color = '#ff5252';
+        } else if (input) {
+          text = 'Keep typing...';
+          color = 'rgba(255,255,255,0.6)';
+        }
+        return (
+          <div style={{
+            fontSize: '0.95rem',
+            fontWeight: 800,
+            textAlign: 'center',
+            transition: 'color 0.2s',
+            color,
+            minHeight: '1.4em',
+            margin: '2px 0 4px',
+          }}>
+            {text}
+          </div>
+        );
+      })()}
+
       {/* Number pad */}
       {!confirmed && <NumberPad value={input} onChange={setInput} onSubmit={handleSubmit} maxDigits={maxDigits} />}
 

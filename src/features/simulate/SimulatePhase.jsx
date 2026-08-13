@@ -49,14 +49,19 @@ export default function SimulatePhase({ onComplete, playNarration }) {
   if (showDone) {
     const totalScore = Object.values(stationScores).reduce((a, b) => a + b, 0);
     return (
-      <div className="simulate-screen">
+      <div className="simulate-screen game-scale">
         <motion.div
           className="simulate-card glass-card sim-complete-card"
           initial={{ opacity: 0, scale: 0.88 }}
           animate={{ opacity: 1, scale: 1 }}
         >
-          <div style={{ fontSize: '2.6rem', marginBottom: 8, textAlign: 'center' }}>🏆</div>
-          <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.65rem', marginBottom: 4, textAlign: 'center' }}>All Stations Complete!</h2>
+          <div style={{ fontSize: '3.6rem', marginBottom: 8, textAlign: 'center' }}>🏆</div>
+          <div style={{ fontSize: '1.5rem', marginBottom: 8, textAlign: 'center' }}>
+            {'⭐'.repeat(Math.min(Math.ceil(totalScore / 3), 9))}
+          </div>
+          <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.65rem', marginBottom: 4, textAlign: 'center', color: 'var(--gold)' }}>
+            All Stations Complete! 🎉
+          </h2>
           <p style={{ color: 'var(--color-text-muted)', marginBottom: 16, textAlign: 'center', fontSize: '1.05rem' }}>Total: {totalScore} / 9</p>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginBottom: 18, width: '100%' }}>
             {STATIONS.map(s => (
@@ -78,9 +83,14 @@ export default function SimulatePhase({ onComplete, playNarration }) {
   const StationComponent = station.Component;
 
   return (
-    <div className="simulate-screen">
+    <div className="simulate-screen game-scale">
       {/* Tab bar — compact, won't overlap journey bar */}
-      <div className="station-selector">
+      <motion.div
+        className="station-selector"
+        initial={{ opacity: 0, y: -12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4 }}
+      >
         {STATIONS.map(s => (
           <button
             key={s.id}
@@ -89,10 +99,10 @@ export default function SimulatePhase({ onComplete, playNarration }) {
           >
             <span className="station-tab-icon">{s.icon}</span>
             <span className="station-tab-label">{s.title}</span>
-            {completed.has(s.id) && <span style={{ fontSize: '0.6rem', color: 'var(--green)' }}>✓</span>}
+            {completed.has(s.id) && <span className="station-done-tick">✓</span>}
           </button>
         ))}
-      </div>
+      </motion.div>
 
       {/* Game card — scrollable internally if needed */}
       <AnimatePresence mode="wait">
